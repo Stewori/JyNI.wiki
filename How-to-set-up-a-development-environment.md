@@ -59,6 +59,7 @@ Then click Apply and Close, you should now be able to right click on a python fi
 TODO python interpreter
 
 ## Build Configurations
+TODO write
 
 # Debugging
 ## Python debugger
