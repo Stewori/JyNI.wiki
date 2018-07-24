@@ -12,14 +12,20 @@ git clone https://github.com/numpy/numpy.git
 ```
 
 # Build the projects
+
 TODO make this section better
+
 Jython - ant build
+
 JyNI - edit makefile then make
+
 numpy - unknown
+
 Python - N/A
 
 # Import projects into IDE
 TODO explain importing Python project (This is dependant on building I think)
+
 Open eclipse and set up a workspace, it can be helpful to put this inside JyNI-Project to keep everything together, then from the menu, click: Window->ShowView->Other->Git->Git Repositories->Open. In the Git Repositories, click Add an existing local Git Repository to this view. Then select the JyNI-Project directory and tick the "Look for nested Repositories" box, now select all the repositories and click finish.
 
 You should install the C/C++ and PyDev plugins before importing any of the projects, if the plugins are not installed already, do this now.
