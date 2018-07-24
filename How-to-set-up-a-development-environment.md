@@ -3,14 +3,14 @@ This page is largely based on [Issue 10](https://github.com/Stewori/JyNI/issues/
 # Obtaining the relevant projects
 Before doing anything else it is worth making a specific folder which will contain all the git repo's connected to this project; in a terminal navigate to where you want this folder to be located and run the command `mkdir JyNI-Project`, then `cd JyNI-Project`.
 
-At this point you need to find the url's for all the relevant git repos. At a minimum you will need the JyNI repo, a jython jar and a pyconfig.h but it is recommended that you have the full jython project and full CPython project(v2.7.15) so that you can debug more effectively and make changes to jython where needed. If you wish to improve numpy support you should also have the numpy repo. To clone all these git repositories, type the following commands:
+At this point you need to find the url's for all the relevant git repos. At a minimum you will need the JyNI repo, a jython jar and a pyconfig.h but it is recommended that you have the full jython project and full CPython project(v2.7.15) so that you can debug more effectively and make changes to jython where needed. If you wish to improve numpy support you should also have the numpy repo and the nose repo(for running tests). To clone all these git repositories, type the following commands:
 ```
 git clone https://github.com/Stewori/JyNI.git
 git clone https://github.com/jythontools/jython.git
 git clone https://github.com/python/cpython.git --branch v2.7.15
 git clone https://github.com/numpy/numpy.git
+git clone https://github.com/nose-devs/nose.git
 ```
-TODO add nose 1.3.7 for testing numpy
 
 # Build the projects
 
@@ -22,7 +22,7 @@ JyNI - edit makefile then make
 
 numpy - unknown
 
-Python - N/A
+Python - unknown
 
 # Import projects into IDE
 TODO explain importing Python project (This is dependant on building I think)
@@ -57,6 +57,7 @@ JyNI-Project/Python-2.7/lib/python2.7/lib-tk
 
 Then click Apply and Close, you should now be able to right click on a python file and run as->Jython run.
 TODO python interpreter
+
 ## Build Configurations
 
 # Debugging
@@ -66,7 +67,7 @@ The python debugger should just work with no additional configuration.
 ## Java debugger
 If you want to be able to attach a java debugger to follow the code execution into the java code, the following arguments will need to be added to the VM arguments box in Run->Debug Configurations->Jython run->New(the top left icon)->Arguments `-Dpython.security.respectJavaAccessibility=False -Xdebug  -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=1044`. This new configuration can then have the project and main module selected in the Main tab to run the file you want it to. 
 
-To actually attach a java debugger to the proccess you then need to go to Run->Debug Configurations->Remote Java Application->New. set the Host to localhost and the port to 1044, then make sure the source tab has all the java source code you are likely to be interested in added to the source lookup path.
+To actually attach a java debugger to the process you then need to go to Run->Debug Configurations->Remote Java Application->New. set the Host to localhost and the port to 1044, then make sure the source tab has all the java source code you are likely to be interested in added to the source lookup path.
 
 ## C debugger
 ### Setting up debug symbols
