@@ -10,10 +10,11 @@ git clone https://github.com/jythontools/jython.git
 git clone https://github.com/python/cpython.git --branch v2.7.15
 git clone https://github.com/numpy/numpy.git
 ```
+TODO add nose 1.3.7 for testing numpy
 
 # Build the projects
 
-TODO make this section better
+TODO write this section
 
 Jython - ant build
 
@@ -45,8 +46,48 @@ If you don't add the correct natures to the Python and C projects as you import 
 C: New->Other->C/C++->Convert to a C/C++ Project (Adds C/C++ Nature)
 Python: PyDev->Set as PyDev Project
  
-# Set up debug and run configurations
+# Building and running
+## Run Configurations
+First the jython interpreter must be set up, it can also be helpful to have a python interpreter available for comparing behaviour of tests. From the menu: Window->Preferences->PyDev->Interpreters->Jython Interpreter->New. Set the name to whatever you want and the executable to the jython jar in your jython build(JyNI-Project/jython/dist/jython.jar). Then add the following to the libraries tab:
+JyNI-Project/JyNI/build/JyNI.jar
+JyNI-Project/numpy
+JyNI-Project/nose-1.3.7
+JyNI-Project/Python-2.7/lib/python2.7/lib-dynload
+JyNI-Project/Python-2.7/lib/python2.7/lib-tk
+
+Then click Apply and Close, you should now be able to right click on a python file and run as->Jython run.
+TODO python interpreter
+## Build Configurations
+
+# Debugging
+## Python debugger
+The python debugger should just work with no additional configuration.
+
+## Java debugger
+If you want to be able to attach a java debugger to follow the code execution into the java code, the following arguments will need to be added to the VM arguments box in Run->Debug Configurations->Jython run->New(the top left icon)->Arguments `-Dpython.security.respectJavaAccessibility=False -Xdebug  -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=1044`. This new configuration can then have the project and main module selected in the Main tab to run the file you want it to. 
+
+To actually attach a java debugger to the proccess you then need to go to Run->Debug Configurations->Remote Java Application->New. set the Host to localhost and the port to 1044, then make sure the source tab has all the java source code you are likely to be interested in added to the source lookup path.
+
+## C debugger
+### Setting up debug symbols
 TODO write
+Debug symbols need to be enabled (-g flag in gcc) when the .so files are compiled, for JyNI this simply requires a small addition to the CFLAGS variable, add `-g` to the flags.
+
+### Debug configuration
+Go to Run->Debug Configurations->C/C++ Attach to Application->New. Set the project and application , if you are testing a specific C extension then set the C/C++ Application field to be the .so file for that extension, otherwise set it to the libJyNI.so file in JyNI-Project/JyNI/build. Make sure the source tab has all the .c source code files you are likely to be interested in added to the source lookup path.
+
+Now switch to the debugger tab, here the gdb debugger should be configured to be version 8.1.0, other versions sometimes have issues with either eclipse or java or both. The command file can be set to be wherever you like but it is recommended to either put it in your home folder or in JyNI-Project. The command file needs to have the following lines added so that it can debug native calls from the jvm:
+```
+handle SIGSEGV nostop noprint pass
+handle SIGXCPU nostop noprint pass
+handle SIGPWR nostop noprint pass
+```
+Non-stop mode is also a VERY helpful box to tick, it prevents gdb from pausing the jvm as soon as it attaches and means that gdb will only stop the jvm thread that has hit a breakpoint when one is triggered. This means that you can continue to add java breakpoints while the jvm has been stopped by gdb in some C code.
+
+When gdb launches it will need to be told which process to attach to, a popup box will appear with process names and ID's. Fortunately when the pydev debugger starts, it print's the pid of the process to the console, this is the pid to select from the list (starting to type "java" will shorten the list of processes to only the java processes). To give time for you to do this it is useful to have a breakpoint in the python code that triggers before the C code you are interested in is called. 
+
+## Launch Groups
+Another helpful feature of eclipse is the launch group feature, select Run->Debug Configurations->Launch Group->New. Simply add your jython run, remote java application and C/C++ Attach to application launch configurations to the launches tab. This allows you to launch the 3 debuggers with one debug launch.
 
 # Notes
 It is worth noting that in debug mode there are additional errors that will occur due to timing being thrown off. There is an issue (2517) in jython which explains some of this.
