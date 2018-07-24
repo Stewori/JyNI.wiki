@@ -92,4 +92,4 @@ When gdb launches it will need to be told which process to attach to, a popup bo
 Another helpful feature of eclipse is the launch group feature, select Run->Debug Configurations->Launch Group->New. Simply add your jython run, remote java application and C/C++ Attach to application launch configurations to the launches tab. This allows you to launch the 3 debuggers with one debug launch.
 
 # Notes
-It is worth noting that in debug mode there are additional errors that will occur due to timing being thrown off. There is an issue (2517) in jython which explains some of this.
+It is worth noting that in debug mode there are additional errors that will occur due to timing being thrown off. There is an issue ([2517](http://bugs.jython.org/issue2517)) in jython which explains some of this.
