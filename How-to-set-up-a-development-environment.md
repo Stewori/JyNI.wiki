@@ -15,6 +15,7 @@ git clone https://github.com/nose-devs/nose.git
 # Build the projects
 
 TODO write this section
+
 Note: Current instructions cover Linux only and no debug versions yet.
 
 Jython - ``ant build``
