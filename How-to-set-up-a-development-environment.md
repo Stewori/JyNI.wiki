@@ -15,14 +15,15 @@ git clone https://github.com/nose-devs/nose.git
 # Build the projects
 
 TODO write this section
+Note: Current instructions cover Linux only and no debug versions yet.
 
-Jython - ant build
+Jython - ``ant build``
 
-JyNI - edit makefile then make
+JyNI - edit makefile then ``make``
 
-numpy - unknown
+numpy - ``python setup.py build_ext --inplace``
 
-Python - unknown
+Python - ``./configure`` then ``make``
 
 # Import projects into IDE
 TODO explain importing Python project (This is dependant on building I think)
