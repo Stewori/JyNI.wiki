@@ -74,8 +74,7 @@ To actually attach a java debugger to the process you then need to go to Run->De
 
 ## C debugger
 ### Setting up debug symbols
-TODO write
-Debug symbols need to be enabled (-g flag in gcc) when the .so files are compiled, for JyNI this simply requires a small addition to the CFLAGS variable, add `-g` to the flags.
+The compiled .so file needs to have the debug symbols added for gdb to be able to debug effectively. A debug target has been added to the makefile to enable this. Simply run the command `make debug` in the JyNI-Project/JyNI folder (where you ran `make` to build JyNI).
 
 ### Debug configuration
 Go to Run->Debug Configurations->C/C++ Attach to Application->New. Set the project and application , if you are testing a specific C extension then set the C/C++ Application field to be the .so file for that extension, otherwise set it to the libJyNI.so file in JyNI-Project/JyNI/build. Make sure the source tab has all the .c source code files you are likely to be interested in added to the source lookup path.
