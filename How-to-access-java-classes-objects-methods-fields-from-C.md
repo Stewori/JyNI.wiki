@@ -22,18 +22,14 @@ Caching variables depends a little on what type of variable they are, as does th
 The `<ClassName>`'s first character is lower case in all the macro's and ID's, it is camel case after the first character. This is sort of a hybrid of python and java style guides.
 ### `<ConstructorIdentifier>`
 In java, constructors can be overloaded such that different constructors are called depending on the arguments passed, this doesn't translate well to C. The `<ConstructorIdentifier>` exists to allow different constructors for the same object to be specified and called in C, you can set this identifier to whatever you want (so long as it's only upper/lower case letters).
-
+## Table
 Thing to add | JNI_JyNI.h entry | JNI_JyNI.c entry 1 | JNI_JyNI.c entry 2
 -|-|-|-
 class `<ClassName>` | `extern jclass <className>Class;` | `jclass <className>Class;` | `JNI_CLASS(<className>)`
-
 constructor on class `<ClassName>`| `extern jmethodID <className>_<ConstructorIdentifier>;` | `jmethodID <className>_<ConstructorIdentifier>;` | `JNI_CONSTRUCTOR(<className>, <ConstructorIdentifier>, <Arg1Type>, <Arg2Type>...)`
-
 method `<MethodName>` on class `<ClassName>`| `extern jmethodID <className>_<MethodName>;` | `jmethodID <className>_<MethodName>;` | `JNI_METH_CLASS(<className>, <MethodName>, <ReturnType>, <Arg1Type>, <Arg2Type>...)`
 static method `<MethodName>` on class `<ClassName>`| `extern jmethodID <className>_<MethodName>;` | `jmethodID <className>_<MethodName>;` | `JNI_METH_STATIC(<className>, <MethodName>, <ReturnType>, <Arg1Type>, <Arg2Type>...)`
-
 Field `<FieldName>` on class `<ClassName>`| `extern jfieldID <className>_<FieldName>Field;` | `jmethodID <className>_<FieldName>Field;` | `JNI_FIELD(<className>, <FieldName>, <Type>)`
-
 Static field `<FieldName>` on class `<ClassName>`| `extern jfieldID <className>_<FieldName>Field;` | `jmethodID <className>_<FieldName>Field;` | `JNI_FIELD_STATIC(<className>, <FieldName>, <Type>)`
 
 ## Types
