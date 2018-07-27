@@ -14,7 +14,7 @@ jint number = (*env)->GetIntField(env, thisObj, fidNumber);
 
 
 # Caching class/method/field ID's
-Caching variables depends a little on what type of variable they are, as does the naming convention, but there are three locations where every variable must be added for it to be accessible in C. Further information is available [here](https://github.com/Stewori/JyNI/issues/11#issuecomment-309292893).
+Caching variables depends a little on what type of variable they are, as does the naming convention, but there are three locations where every variable must be added for it to be accessible in C. Further information is available in [this comment](https://github.com/Stewori/JyNI/issues/11#issuecomment-309292893).
 ## Notes on the Table
 ### Types
 `<Type>`, `<ReturnType>` etc do not refer to types in the usual sense, the entries in these locations will be processed by macros which can't deal with the usual built in types. A [table is provided](https://github.com/Stewori/JyNI/wiki/How-to-access-java-classes-objects-methods-fields-from-C#types-1) to map what you should enter into the macro's to the actual type, it is not complete but it gives a general idea (feel free to add to it if an important entry is missing).
