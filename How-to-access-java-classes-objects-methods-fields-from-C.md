@@ -35,11 +35,17 @@ Static field `<FieldName>` on class `<ClassName>`| `extern jfieldID <className>_
 ## Types
 Actual Type | Entry in Macros
 -|-
-`String`|`string`
-`PyObject *`|`pyObject`
-`<ActualType>[]` | `<EntryInMacrosType> array`
 `<primativeType>` | `<primativeType>`
+`int`|`int`
+`<ActualType>[]` | `<EntryInMacrosType> array`
+`int[]`|`int array`
 `Py<Something> *` |`py<Something>`
+`PyObject *`|`pyObject`
+`String`|`string`
+
+
+
+
 
 # Calling Methods Hints
 
