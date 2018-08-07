@@ -7,7 +7,7 @@ There are a number of bugs that can be accidentally written into code which will
 ### Java based
 - Java method not found error is often because the wrong types were given when declaring `JNI_METH_CLASS()` (Note: pyObject is not the type for pyString)
 - When using `(*env)->Call<type>Method()`, the `<type>` must be the correct return type of the method(or field)
-- When calling `(*env)->Call<type>Method()`, the types passed must be j<type>, this may involve converting a PyObject to a JythonPyObject or converting char* to jstring or converting PyString to char* to jstring
+- When calling `(*env)->Call<type>Method()`, the types passed must be `j<type>`, this may involve converting a PyObject to a JythonPyObject or converting char* to jstring or converting PyString to char* to jstring
 ### C based
 - Conflicting definitions for a function can mean it is used before being declared.
 - Generally be careful with types, they are hard to check and: Jython String in C(jobject) != Python String in C(PyString) != C String(char*) != Java String(jstring)
