@@ -89,6 +89,9 @@ Non-stop mode is also a VERY helpful box to tick, it prevents gdb from pausing t
 
 When gdb launches it will need to be told which process to attach to, a popup box will appear with process names and ID's. Fortunately when the pydev debugger starts, it print's the pid of the process to the console, this is the pid to select from the list (starting to type "java" will shorten the list of processes to only the java processes). To give time for you to do this it is useful to have a breakpoint in the python code that triggers before the C code you are interested in is called. 
 
+### Debugger Console
+When debugging with gdb, it is possible to run expressions using the debugger console tab(not the normal console tab). Simply type `print Expression` or `p Expression` to print the result of evaluating "Expression". There is a little more info [here](https://sourceware.org/gdb/onlinedocs/gdb/Commands.html#Commands) but using the `help` or `h` command  in the debugger console is probably more useful.
+
 ## Launch Groups
 Another helpful feature of eclipse is the launch group feature, select Run->Debug Configurations->Launch Group->New. Simply add your jython run, remote java application and C/C++ Attach to application launch configurations to the launches tab. This allows you to launch the 3 debuggers with one debug launch.
 
