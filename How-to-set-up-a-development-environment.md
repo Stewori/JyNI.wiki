@@ -29,7 +29,7 @@ Python - ``./configure`` then ``make``
 # Import projects into IDE
 TODO explain importing Python project (This is dependant on building I think)
 
-Open eclipse and set up a workspace, it can be helpful to put this inside JyNI-Project to keep everything together, then from the menu, click: Window->ShowView->Other->Git->Git Repositories->Open. In the Git Repositories, click Add an existing local Git Repository to this view. Then select the JyNI-Project directory and tick the "Look for nested Repositories" box, now select all the repositories and click finish.
+Open eclipse and set up a workspace, it can be helpful to put this inside JyNI-Project to keep everything together, then from the menu, click: `Window->Show View->Other->Git->Git Repositories->Open`. In the Git Repositories, click `Add an existing local Git Repository to this view`. Then select the JyNI-Project directory and tick the `Look for nested Repositories` box, now select all the repositories and click `finish`.
 
 You should install the C/C++ and PyDev plugins before importing any of the projects, if the plugins are not installed already, do this now.
 
@@ -41,34 +41,51 @@ Now you should see all the repositories in the Git Repositories section of eclip
 * JyNI/Working Tree/JyNI-Java - Java
 * JyNI/Working Tree/JyNI-Lib - Python
 * JyNI/Working Tree/JyNI-Loader - C
-* jython/Working Tree - Java
+* jython/Working Tree/src - Java
 * numpy/Working Tree/numpy - Python
 
-If you don't add the correct natures to the Python and C projects as you import them, the natures can be added after the fact by right clicking on the project and selecting the following:
-C: New->Other->C/C++->Convert to a C/C++ Project (Adds C/C++ Nature)
-Python: PyDev->Set as PyDev Project
+If you don't add the correct natures to the Python and C projects as you import them, the natures can be added afterwards by right clicking on the project and selecting the following:
+C: `New->Other->C/C++->Convert to a C/C++ Project (Adds C/C++ Nature)`
+Python: `PyDev->Set as PyDev Project`
  
 # Building and running
 ## Run Configurations
 ### Jython
-First the jython interpreter must be set up, it can also be helpful to have a python interpreter available for comparing behaviour of tests. From the menu: Window->Preferences->PyDev->Interpreters->Jython Interpreter->New. Set the name to whatever you want and the executable to the jython jar in your jython build(JyNI-Project/jython/dist/jython.jar). Then add the following to the libraries tab:
+First the jython interpreter must be set up, it can also be helpful to have a python interpreter available for comparing behaviour of tests. From the menu: `Window->Preferences->PyDev->Interpreters->Jython Interpreter->New`. Set the name to whatever you want and the executable to the jython jar in your jython build(JyNI-Project/jython/dist/jython.jar). Then add the following to the libraries tab:
 * JyNI-Project/JyNI/build/JyNI.jar
 * JyNI-Project/numpy
 * JyNI-Project/nose-1.3.7
 * JyNI-Project/Python-2.7/lib/python2.7/lib-dynload
 * JyNI-Project/Python-2.7/lib/python2.7/lib-tk
 
-Then click Apply and Close, you should now be able to right click on a python file and run as->Jython run.
+Then click `Apply and Close`, you should now be able to right click on a python file and `run as->Jython run`.
 ### Python
-Setting up a python interpreter is a little simpler. From the menu: Window->Preferences->PyDev->Interpreters->Python Interpreter->New. Set the name to whatever you want and the executable to the python executable you wish to use. If you have a local development build of python you should use the interpreter it creates. You should also add the following to the libraries tab:
+Setting up a python interpreter is a little simpler. From the menu: `Window->Preferences->PyDev->Interpreters->Python Interpreter->New`. Set the name to whatever you want and the executable to the python executable you wish to use. If you have a local development build of python you should use the interpreter it creates. You should also add the following to the libraries tab:
 * JyNI-Project/numpy
 * JyNI-Project/nose-1.3.7
 * JyNI-Project/Python-2.7/lib/python2.7/lib-dynload
 * JyNI-Project/Python-2.7/lib/python2.7/lib-tk
 
-Then click Apply and Close, you should now be able to right click on a python file and run as->Python run.
+Then click `Apply and Close`, you should now be able to right click on a python file and `run as->Python run`.
 ## Build Configurations
-TODO write
+It can often be simpler to just have a terminal open in which you run the build commands for the project you changed before running it, however, it is possible to set up eclipse to build some things.
+
+### JyNI/Working Tree/DemoExtension
+Right click on the project then in the menu `Properties->C/C++ Build`, in the `Builder Settings` tab, untick `Use default build command` and set `Build command` to `python setup.py`. Then in `Properties->C/C++ Build` in the `Behavior` tab, set the `Make build target:` for `Build (Incremental build)` to `install`.
+
+### JyNI/Working Tree/JyNI-C
+Right click on the project then in the menu `Properties->C/C++ Build`, in the `Builder Settings` tab: untick `Use default build command`, set `Build command` to `make` and set `Build location` to `JyNI-Project/JyNI`. Then in `Properties->C/C++ Build` in the `Behavior` tab, set the `Make build target:` for `Build (Incremental build)` to `clean all`. This cleans first so that if you change header files then they will actually be recompiled.
+
+If you are on a branch with an updated makefile, instead of `clean all` you can put `cleanC libJyNI`, this will only clean and recompile the JyNI-C section of the codebase (and it will compile with debug symbols). If you want to compile the whole codebase with debug symbols you can put `clean debug` instead (assuming your branch's makefile supports it).
+
+### JyNI/Working Tree/JyNI-Loader
+The instructions for this project are the same as for JyNI-C unless you are on a branch with an updated makefile, in which case, instead of `cleanC libJyNI` you can put `cleanL libJyNI-Loader` to only clean and recompile the JyNI-Loader section of the codebase (with debug symbols).
+
+### JyNI/Working Tree/JyNI-Java
+Right click on the project then in the menu `Properties->C/C++ Build`, in the `Builder Settings` tab: untick `Use default build command`, set `Build command` to `make` and set `Build location` to `JyNI-Project/JyNI`. Then in `Properties->C/C++ Build` in the `Behavior` tab, set the `Make build target:` for `Build (Incremental build)` to `cleanJ JyNI`. This just cleans the java section then compiles it.
+
+### jython/Working Tree/src
+TODO jython building in eclipse
 
 # Debugging
 ## Python debugger
