@@ -82,7 +82,7 @@ If you are on a branch with an updated makefile(currently [written](https://gith
 The instructions for this project are the same as for JyNI-C unless you are on a branch with an updated makefile, in which case, instead of `cleanC libJyNI` you can put `cleanL libJyNI-Loader` to only clean and recompile the JyNI-Loader section of the codebase (with debug symbols).
 
 ### JyNI/Working Tree/JyNI-Java
-Right click on the project then in the menu `Properties->C/C++ Build`, in the `Builder Settings` tab: untick `Use default build command`, set `Build command` to `make` and set `Build location` to `JyNI-Project/JyNI`. Then in `Properties->C/C++ Build` in the `Behavior` tab, set the `Make build target:` for `Build (Incremental build)` to `cleanJ JyNI`. This just cleans the java section then compiles it.
+The only way I have found to do this is to first add the C/C++ nature to the project (the java nature will be preserved) and then follow the instructions for JyNI-Loader and JyNI-C. In this case it shouldn't matter what branch you are on, the `Make build target:` for `Build (Incremental build)` should be set to `cleanJ JyNI`.
 
 ### jython/Working Tree/src
 TODO jython building in eclipse
