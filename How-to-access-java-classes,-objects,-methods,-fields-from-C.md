@@ -19,7 +19,7 @@ Caching variables depends a little on what type of variable they are, as does th
 ### `<Type>`
 `<Type>`, `<ReturnType>` etc do not refer to types in the usual sense, the entries in these locations will be processed by macros which can't deal with the usual built in types. A [table is provided](https://github.com/Stewori/JyNI/wiki/How-to-access-java-classes,-objects,-methods,-fields-from-C#types-1) to map what you should enter into the macro's to the actual type, it is not complete but it gives a general idea (feel free to add to it if an important entry is missing).
 ### `<ClassName>`
-The `<ClassName>` is also not always simply the class's name (although in most cases it is), there is a mapping in JyNI_JNI.h which tells the macro's what exact class each `<ClassName>` maps to. For instance, pyDict maps to "org/python/core/PyDictionary".
+The `<ClassName>` is also not always simply the class's name (although in most cases it is), there is a mapping in JyNI_JNI.h which tells the macro's what exact class each `<ClassName>` maps to. For instance, pyDict maps to "org/python/core/PyDictionary". This is the same mapping that the `<type>`s are drawn from. Adding to this list is complicated and a [guide](https://github.com/Stewori/JyNI/wiki/Adding-builtin-types) is provided.
 
 In most cases it should be fairly obvious what class each `<ClassName>` maps to, the first character is lower case in all the macro's and ID's, it is camel case after the first character. This is sort of a hybrid of python and java style guides.
 ### `<ConstructorIdentifier>`
