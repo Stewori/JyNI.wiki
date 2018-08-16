@@ -76,7 +76,7 @@ Right click on the project then in the menu `Properties->C/C++ Build`, in the `B
 ### JyNI/Working Tree/JyNI-C
 Right click on the project then in the menu `Properties->C/C++ Build`, in the `Builder Settings` tab: untick `Use default build command`, set `Build command` to `make` and set `Build location` to `JyNI-Project/JyNI`. Then in `Properties->C/C++ Build` in the `Behavior` tab, set the `Make build target:` for `Build (Incremental build)` to `clean all`. This cleans first so that if you change header files then they will actually be recompiled.
 
-If you are on a branch with an updated makefile, instead of `clean all` you can put `cleanC libJyNI`, this will only clean and recompile the JyNI-C section of the codebase (and it will compile with debug symbols). If you want to compile the whole codebase with debug symbols you can put `clean debug` instead (assuming your branch's makefile supports it).
+If you are on a branch with an updated makefile(currently [written](https://github.com/CalumFreeman/JyNI/tree/Makefile_Changes), but not in master), instead of `clean all` you can put `cleanC libJyNI`, this will only clean and recompile the JyNI-C section of the codebase (and it will compile with debug symbols). If you want to compile the whole codebase with debug symbols you can put `clean debug` instead (assuming your branch's makefile supports it).
 
 ### JyNI/Working Tree/JyNI-Loader
 The instructions for this project are the same as for JyNI-C unless you are on a branch with an updated makefile, in which case, instead of `cleanC libJyNI` you can put `cleanL libJyNI-Loader` to only clean and recompile the JyNI-Loader section of the codebase (with debug symbols).
