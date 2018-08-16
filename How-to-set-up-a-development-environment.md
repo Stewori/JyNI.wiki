@@ -50,6 +50,7 @@ Python: PyDev->Set as PyDev Project
  
 # Building and running
 ## Run Configurations
+### Jython
 First the jython interpreter must be set up, it can also be helpful to have a python interpreter available for comparing behaviour of tests. From the menu: Window->Preferences->PyDev->Interpreters->Jython Interpreter->New. Set the name to whatever you want and the executable to the jython jar in your jython build(JyNI-Project/jython/dist/jython.jar). Then add the following to the libraries tab:
 * JyNI-Project/JyNI/build/JyNI.jar
 * JyNI-Project/numpy
@@ -58,8 +59,14 @@ First the jython interpreter must be set up, it can also be helpful to have a py
 * JyNI-Project/Python-2.7/lib/python2.7/lib-tk
 
 Then click Apply and Close, you should now be able to right click on a python file and run as->Jython run.
-TODO python interpreter
+### Python
+Setting up a python interpreter is a little simpler. From the menu: Window->Preferences->PyDev->Interpreters->Python Interpreter->New. Set the name to whatever you want and the executable to the python executable you wish to use. If you have a local development build of python you should use the interpreter it creates. You should also add the following to the libraries tab:
+* JyNI-Project/numpy
+* JyNI-Project/nose-1.3.7
+* JyNI-Project/Python-2.7/lib/python2.7/lib-dynload
+* JyNI-Project/Python-2.7/lib/python2.7/lib-tk
 
+Then click Apply and Close, you should now be able to right click on a python file and run as->Python run.
 ## Build Configurations
 TODO write
 
