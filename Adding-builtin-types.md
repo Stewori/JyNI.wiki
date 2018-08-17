@@ -2,11 +2,11 @@ TODO structure, finish and generally tidy up
 
 If you wish to add your own type to the possible types, there are many things you need to do
 
-First you need to define the macro, it should be of the form `pack_<Name>` where `<Name>` is what you want to refer to it as in the macro's. The macro should resolve to the classpath to the class you want to add. Here is an example for AbstractDict:
+First you need to define the macro, it should be of the form `pack_<Name>` where `<Name>` is what you want to refer to it as in the macro's. The macro should resolve to the classpath to the class you want to add. Here is an example for AbstractDict:  
 `#define pack_pyAbstractDict        "org/python/core/AbstractDict"`
-The inner class (KeysIter) can be accessed like this:
+The inner class (KeysIter) can be accessed like this:  
 `#define pack_KeysIter              "org/python/core/AbstractDict$KeysIter"`
-
+  
 If you don't want to be able to convert the java object to a PyObject in C, you may be done here, but I'm not sure. The rest of this guide may also be required to allow garbage collection to work properly. If you want it to be possible to convert it to a PyObject, then you definitely need to follow the rest of the guide.
 
 An index must be assigned in JyNI.h, around line 880 there is a list of indexes, these should take the form `TME_INDEX_<Name>`. the `<Name>` doesn't need to be the same as in previous parts, but it is helpful to make it clear what the index refers to.
