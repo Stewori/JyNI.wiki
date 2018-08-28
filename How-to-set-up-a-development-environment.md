@@ -1,4 +1,4 @@
-This page is largely based on [Issue 10](https://github.com/Stewori/JyNI/issues/10). This guide is most helpful for setting up an eclipse environment on linux but if you have built a working development environment in any other IDE or OS, please add relevant information to this page.
+This page was started from [Issue 10](https://github.com/Stewori/JyNI/issues/10). This guide is most helpful for setting up an eclipse environment on linux but if you have built a working development environment in any other IDE or OS, please add relevant information to this page.
 
 # Obtaining the relevant projects
 Before doing anything else it is worth making a specific folder which will contain all the git repo's connected to this project; in a terminal navigate to where you want this folder to be located and run the command `mkdir JyNI-Project`, then `cd JyNI-Project`.
@@ -14,9 +14,7 @@ git clone https://github.com/nose-devs/nose.git
 
 # Build the projects
 
-TODO write this section
-
-Note: Current instructions cover Linux only and no debug versions yet.
+Note: Current instructions cover Linux only and no debug versions yet. There are further instructions on setting up builds in eclipse later.
 
 Jython - ``ant build``
 
@@ -103,7 +101,7 @@ The compiled .so file needs to have the debug symbols added for gdb to be able t
 ### Debug configuration
 Go to Run->Debug Configurations->C/C++ Attach to Application->New. Set the project and application , if you are testing a specific C extension then set the C/C++ Application field to be the .so file for that extension, otherwise set it to the libJyNI.so file in JyNI-Project/JyNI/build. Make sure the source tab has all the .c source code files you are likely to be interested in added to the source lookup path.
 
-Now switch to the debugger tab, here the gdb debugger should be configured to be version 8.1.0, other versions sometimes have issues with either eclipse or java or both. The command file can be set to be wherever you like but it is recommended to either put it in your home folder or in JyNI-Project. The command file needs to have the following lines added so that it can debug native calls from the jvm:
+Now switch to the debugger tab, it is recommended that the gdb debugger should be configured to be version 8.1.0, other versions sometimes have issues with either eclipse or java or both (newer versions may work but haven't been tested). The command file can be set to be wherever you like but it is recommended to either put it in your home folder or in JyNI-Project. The command file needs to have the following lines added so that it can debug native calls from the jvm:
 ```
 handle SIGSEGV nostop noprint pass
 handle SIGXCPU nostop noprint pass
