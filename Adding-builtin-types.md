@@ -52,9 +52,9 @@ typedef struct {
 This should only be needed if using the mirrored or partially mirrored pattern(TODO wiki page on 3 patterns. For now, this is a good start: https://arxiv.org/pdf/1404.6390.pdf section 4-4.4), if C/Java is simply wrapping the other then this won't be needed.
 
 If mirroring:
-* jy2py and py2jy will be called when converting an object from one to the other. 
-* jyInit and pyInit will be called when initialising the objects
-* pyChecksum and jyChecksum TODO I'm not sure what these do, they are probably checksums used to make sure it mapped correctly?
+* jy2py and py2jy will be called when synchronizing an object's state from one already existing object to the other. The resulting object must already exist. Only its internal state is adjusted to match the state of the input object.
+* jyInit and pyInit will be called when converting an existing object to a not yet existing counterpart. The resulting object is newly created here, thus 'initialized'.
+* pyChecksum and jyChecksum are currently not used. They are intended to check based on a checksum if an object and its counterpart have diverged in internal state, i.e. if a call to jy2py or py2jy would be required.
 
 ###`truncate_trailing` 
 This is the amount of memory that should be allocated to the PyObject on the C side when partially mirroring, this allows macros that access the memory inside C API PyObjects to access it. The memory accessed does need to be kept in sync, which may require a sync function.
