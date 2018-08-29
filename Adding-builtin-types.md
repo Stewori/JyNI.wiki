@@ -10,14 +10,62 @@ The inner class (KeysIter) can be accessed like this:
   
 If you don't want to be able to convert the java object to a PyObject in C, you may be done here, but I'm not sure. The rest of this guide may also be required to allow garbage collection to work properly. If you want it to be possible to convert it to a PyObject, then you definitely need to follow the rest of the guide.  
 # Builtin Index Macro
-An index must be assigned in JyNI.h, around line 880 there is a list of indexes, these should take the form `TME_INDEX_<Name>`. the `<Name>` doesn't need to be the same as in previous parts, but it is helpful to make it clear what the index refers to.  
+An index must be assigned in JyNI.h, around line 880 there is a list of indexes, these should take the form `TME_INDEX_<Name>`. the `<Name>` doesn't need to be the same as in previous parts, but it is helpful to make it clear what the index refers to. Here are example macros for dictionaries and dictionary keys iter:  
 `#define TME_INDEX_Dict                  30`  
 `#define TME_INDEX_KeysIter              31`  
 When you add macro's, they need to have unique indexes and `TME_INDEX_BaseObject` must be left as the last index in the list. You must also increment the `builtinTypeCount` macro which can be found at the top of the list.  
+
 # Builtin Types Array
-TODO at this point my knowledge is lacking, the rest of this guide is dubious at best.  
+TODO at this point my knowledge is severely lacking, the rest of this guide is dubious at best.  
   
-Now you must add to the builtinTypes array, this can be found in JyNI.c in the initBuiltinTypes() function around line 700. There is a comment there which explains a little about what this list is. You will add a code block that looks something like this:  
+Now you must add to the builtinTypes array, this can be found in JyNI.c in the initBuiltinTypes() function around line 700. There is a comment there which explains a little about what this list is, but basically each type that can be converted between a Jython PyObject and the C API PyObject has an entry, each entry is of type TypeMapEntry.
+## `TypeMapEntry`
+```
+typedef struct {
+	PyTypeObject*     py_type;
+	jclass            jy_class;
+	jclass            jy_subclass;
+	SyncFunctions*    sync;
+	size_t            truncate_trailing;
+	unsigned short    flags;
+	char*             type_name;
+} TypeMapEntry;
+```
+### `py_type` 
+This is the `PyTypeObject` for the C API PyObject
+### 'jy_class` 
+This is the JNI class ID for the Jython PyObject
+### `jy_subclass` 
+TODO I don't understand this
+### `sync` 
+This is a struct for the sync functions:
+```
+typedef struct {
+	jy2pySync     jy2py;
+	py2jySync     py2jy;
+	jyInitSync    jyInit;
+	pyInitSync    pyInit;
+	pyChecksum    pyCheck;
+	jyChecksum    jyCheck;
+} SyncFunctions;
+```
+This should only be needed if using the mirrored or partially mirrored pattern(TODO wiki page on 3 patterns. For now, this is a good start: https://arxiv.org/pdf/1404.6390.pdf section 4-4.4), if C/Java is simply wrapping the other then this won't be needed.
+
+If mirroring:
+* jy2py and py2jy will be called when converting an object from one to the other. 
+* jyInit and pyInit will be called when initialising the objects
+* pyChecksum and jyChecksum TODO I'm not sure what these do, they are probably checksums used to make sure it mapped correctly?
+
+###`truncate_trailing` 
+This is the amount of memory that should be allocated to the PyObject on the C side when partially mirroring, this allows macros that access the memory inside C API PyObjects to access it. The memory accessed does need to be kept in sync, which may require a sync function.
+
+### `flags`
+This tells Jython about the builtin type. TODO I'm not sure what all the flags do, add a list and explain them.
+### `type_name`
+This is the name of the type
+
+## Example entries
+You will add a code block that looks something like this:  
 ```
 builtinTypes[TME_INDEX_KeysIter].py_type = &PyDictIterKey_Type;
 builtinTypes[TME_INDEX_KeysIter].jy_class = KeysIterClass;
@@ -47,3 +95,13 @@ builtinTypes[TME_INDEX_Tuple].sync->pyInit = (pyInitSync) JySync_Init_PyTuple_Fr
 PyTuple_Type.tp_flags |= Jy_TPFLAGS_DYN_OBJECTS;
 ```
 
+
+
+
+# Partially mirroring
+until a full wiki on the patters exists:
+
+partially mirroring is basically storing some data in the C API PyObject and mirroring that data across to the jython pyobject while the rest of the C API PyObject is treated as being a wrapper for java.
+in https://arxiv.org/pdf/1404.6390.pdf
+wrapper for java is section: 4.1
+mirroring is section: 4.2
