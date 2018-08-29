@@ -19,6 +19,7 @@ When you add macro's, they need to have unique indexes and `TME_INDEX_BaseObject
 TODO at this point my knowledge is severely lacking, the rest of this guide is dubious at best.  
   
 Now you must add to the builtinTypes array, this can be found in JyNI.c in the initBuiltinTypes() function around line 700. There is a comment there which explains a little about what this list is, but basically each type that can be converted between a Jython PyObject and the C API PyObject has an entry, each entry is of type TypeMapEntry.
+
 ## `TypeMapEntry`
 ```
 typedef struct {
@@ -33,10 +34,13 @@ typedef struct {
 ```
 ### `py_type` 
 This is the `PyTypeObject` for the C API PyObject
-### 'jy_class` 
+
+### `jy_class` 
 This is the JNI class ID for the Jython PyObject
+
 ### `jy_subclass` 
 To let a builtin type support being extended by native custom types, a specialized PyCPeer (see PyCPeer.java) class is needed. That class would not subclass PyCPeer but instead the Jython class corresponding to the natively subclassed builtin type. Thus it can be used in place of the subclassed builtin type on Jython side. To indicate its nature as a PyCPeer it must implement CPeerNativeDelegateSubtype. If a builtin type supports native-level subclassing in JyNI the corresponding special PyCPeer-like class must be registered in this field (jy_subclass). Currently only Tuple and Dictionary support this. For more detail see the Java classes PyDictionaryCPeer, PyTupleCPeer, especially javadoc of PyDictionaryCPeer. Note that PyCPeerType does not fit into this pattern as it vastly predates the introduction of this concept. It may be refined to fit into this scheme at some point.
+
 ### `sync` 
 This is a struct for the sync functions:
 ```
@@ -56,11 +60,12 @@ If mirroring:
 * jyInit and pyInit will be called when converting an existing object to a not yet existing counterpart. The resulting object is newly created here, thus 'initialized'.
 * pyChecksum and jyChecksum are currently not used. They are intended to check based on a checksum if an object and its counterpart have diverged in internal state, i.e. if a call to jy2py or py2jy would be required.
 
-###`truncate_trailing` 
+### `truncate_trailing` 
 This is the amount of memory that should be allocated to the PyObject on the C side when partially mirroring, this allows macros that access the memory inside C API PyObjects to access it. The memory accessed does need to be kept in sync, which may require a sync function.
 
 ### `flags`
 This tells Jython about the builtin type. TODO I'm not sure what all the flags do, add a list and explain them.
+
 ### `type_name`
 This is the name of the type
 
