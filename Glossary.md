@@ -1,3 +1,4 @@
+This may or may not be useful to future developers, however, these are words/concepts that appeared confusing at some point or other(even if some are actually simple once understood).
 # Patterns of linking
 There are 3(or 4) ways in which a C API PyObject can be linked to a Jython PyObject conceptually. The details of adding types are given on [this page](https://github.com/Stewori/JyNI/wiki/Adding-builtin-types).
 ## C wraps java
