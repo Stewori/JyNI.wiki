@@ -22,3 +22,5 @@ This is the object that the C API expects to have available.
 ## JyObject
 This is explained in section 4.4 of https://arxiv.org/pdf/1404.6390.pdf and in this [issue](https://github.com/Stewori/JyNI/issues/13#issuecomment-415850768)
 Essentially, it is the object used to convert between Jython PyObjects and PyObjects it contains the jobject for the relevant Jython PyObject, the relevant PyObject and some meta information.
+# Delegate (to Jython)
+This often just means using JNI to call the relevant Jython method that will perform the expected function on the right object. In the case of objects, delegating basically means all of the C methods just call into Jython via JNI and the object's data is stored in Jython. Basically there is only a façade in C which calls into Jython where everything really is.
