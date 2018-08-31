@@ -68,16 +68,16 @@ Then click `Apply and Close`, you should now be able to right click on a python 
 ## Build Configurations
 It can often be simpler to just have a terminal open in which you run the build commands for the project you changed before running it, however, it is possible to set up eclipse to build some things.
 
-### JyNI/Working Tree/DemoExtension
-Right click on the project then in the menu `Properties->C/C++ Build`, in the `Builder Settings` tab, untick `Use default build command` and set `Build command` to `python setup.py`. Then in `Properties->C/C++ Build` in the `Behavior` tab, set the `Make build target:` for `Build (Incremental build)` to `install`.
-
 ### JyNI/Working Tree/JyNI-C
-Right click on the project then in the menu `Properties->C/C++ Build`, in the `Builder Settings` tab: untick `Use default build command`, set `Build command` to `make` and set `Build location` to `JyNI-Project/JyNI`. Then in `Properties->C/C++ Build` in the `Behavior` tab, set the `Make build target:` for `Build (Incremental build)` to `clean all`. This cleans first so that if you change header files then they will actually be recompiled.
+Right click on the project then in the menu `Properties->C/C++ Build`, in the `Builder Settings` tab: untick `Use default build command`, set `Build command` to `make` and set `Build location` to `JyNI-Project/JyNI`. Then in `Properties->C/C++ Build` in the `Behavior` tab, set the `Make build target:` for `Build (Incremental build)` to `clean all`. This cleans first so that if you change header files then it will actually be recompiled.
 
-If you are on a branch with an updated makefile(currently [written](https://github.com/CalumFreeman/JyNI/tree/Makefile_Changes), but not in master), instead of `clean all` you can put `cleanC libJyNI`, this will only clean and recompile the JyNI-C section of the codebase (and it will compile with debug symbols). If you want to compile the whole codebase with debug symbols you can put `clean debug` instead (assuming your branch's makefile supports it).
+If you are on a branch with an updated makefile(currently [written](https://github.com/CalumFreeman/JyNI/tree/Makefile_Changes), but not in master), instead of `clean all` you can put `clean-libJyNI debug-libJyNI`, this will only clean and recompile the JyNI-C section of the codebase (and it will compile with debug symbols). If you want to compile the whole codebase with debug symbols you can put `clean debug` instead (assuming your branch's makefile supports it).
 
 ### JyNI/Working Tree/JyNI-Loader
-The instructions for this project are the same as for JyNI-C unless you are on a branch with an updated makefile, in which case, instead of `cleanC libJyNI` you can put `cleanL libJyNI-Loader` to only clean and recompile the JyNI-Loader section of the codebase (with debug symbols).
+The instructions for this project are the same as for JyNI-C unless you are on a branch with an updated makefile, in which case, instead of `clean-libJyNI debug-libJyNI` you can put `clean-libJyNI-Loader debug-libJyNI-Loader` to only clean and recompile the JyNI-Loader section of the codebase (with debug symbols).
+
+### JyNI/Working Tree/DemoExtension
+Right click on the project then in the menu `Properties->C/C++ Build`, in the `Builder Settings` tab, untick `Use default build command` and set `Build command` to `python setup.py`. Then in `Properties->C/C++ Build` in the `Behavior` tab, set the `Make build target:` for `Build (Incremental build)` to `build`. If you have an updated makefile, you can also follow the instructions for JyNI-C but put `build-tests` instead of `clean-libJyNI debug-libJyNI`
 
 ### JyNI/Working Tree/JyNI-Java
 The only way I have found to do this is to first add the C/C++ nature to the project (the java nature will be preserved) and then follow the instructions for JyNI-Loader and JyNI-C. In this case it shouldn't matter what branch you are on, the `Make build target:` for `Build (Incremental build)` should be set to `cleanJ JyNI`.
