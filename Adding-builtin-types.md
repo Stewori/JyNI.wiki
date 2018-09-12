@@ -61,7 +61,7 @@ If mirroring:
 * pyChecksum and jyChecksum are currently not used. They are intended to check based on a checksum if an object and its counterpart have diverged in internal state, i.e. if a call to jy2py or py2jy would be required.
 
 ### `truncate_trailing` 
-This is the amount of memory that should be allocated to the PyObject on the C side when partially mirroring, this allows macros that access the memory inside C API PyObjects to access it. The memory accessed does need to be kept in sync, which may require a sync function.
+This is the amount of memory that should be allocated to the PyObject on the C side when partially mirroring, for example: `truncate_trailing=4*sizeOf(int)` would allow the first 4 integers(excluding the header) in the PyObject to be stored. All the memory before the field of interest must be allocated so that the memory will line up with where macro's expect it to be. This cam allow macros that access the memory inside C API PyObjects to work. But in this case, the memory accessed does need to be kept in sync, which may require a sync function.
 
 ### `flags`
 This tells Jython about the builtin type. TODO I'm not sure what all the flags do, add a list and explain them.
