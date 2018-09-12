@@ -25,3 +25,7 @@ This is explained in section 4.4 of https://arxiv.org/pdf/1404.6390.pdf and in t
 Essentially, it is the object used to convert between Jython PyObjects and PyObjects it contains the jobject for the relevant Jython PyObject, the relevant PyObject and some meta information.
 # Delegate (to Jython)
 This often just means using JNI to call the relevant Jython method that will perform the expected function on the right object. In the case of objects, delegating basically means all of the C methods just call into Jython via JNI and the object's data is stored in Jython. Basically there is only a façade in C which calls into Jython where everything really is.
+
+# misc
+## GIL
+This is the global interpreter lock, it is to do with how python handles threading.
