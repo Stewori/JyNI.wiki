@@ -1,0 +1,1 @@
+There are a number of useful utility functions and macros, mostly in JyNI.c, this page aims to document them so that future developers don't have to hunt for them or re-write them.
