@@ -8,7 +8,7 @@ section 4.2 https://arxiv.org/pdf/1404.6390.pdf
 ## java wraps C
 section 4.3 https://arxiv.org/pdf/1404.6390.pdf
 ## partial mirroring
-Partial mirroring involves mirroring part of an object while delegating as much to Jython as possible
+Partial mirroring involves mirroring part of an object while delegating as much to Jython as possible. This involves keeping some part of the memory in sync, to do this all memory up to and including the part that is being sync'ed must be allocated and included in `truncate_trailing` in the builtintypes map.
 
 # Object types
 ## jobject
