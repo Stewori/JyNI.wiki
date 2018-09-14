@@ -1,3 +1,3 @@
 There are a number of useful utility functions and macros, mostly in JyNI.c, this page aims to document them so that future developers don't have to hunt for them or re-write them.
 
-Arguably the most useful functions in JyNI are `JyNI_JythonPyObject_FromPyObject()` and `JyNI_PyObject_FromJythonPyObject()`. These functions convert between the Jython `jobject` representing the object and the C PyObject representing the object. For this to work, there needs to be an entry in the builtin types map, and the object needs to have been initialised properly.
+Arguably the most useful functions in JyNI are `JyNI_JythonPyObject_FromPyObject()` and `JyNI_PyObject_FromJythonPyObject()`. These functions convert between the Jython `jobject` representing the object and the C ``PyObject*`` representing the object. For this to work, there needs to be an entry in the builtin types map, and the object needs to have been initialised properly.
